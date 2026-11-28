@@ -1,0 +1,29 @@
+{
+  "name": "magpie-agentrouter",
+  "title": "AgentRouter",
+  "provider": "agentrouter",
+  "version": "0.1.0",
+  "summary": {
+    "en": "AgentRouter (agentrouter.org) provider: GPT / Claude / GLM / DeepSeek on one key, quota and check-in included.",
+    "zh": "AgentRouter（agentrouter.org）供应商：一个 key 打通 GPT / Claude / GLM / DeepSeek，含额度与签到。"
+  },
+  "entry": "./index.mjs",
+  "platforms": ["module"],
+  "keywords": ["agentrouter", "openai-compatible", "anthropic", "provider"],
+  "homepage": "https://github.com/cat-clash/magpie-agentrouter",
+  "repository": "https://github.com/cat-clash/magpie-agentrouter.git",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "auth": {
+    "methods": ["api"],
+    "multiAccount": true
+  },
+  "capabilities": {
+    "dynamicModels": true,
+    "usage": true,
+    "checkin": true,
+    "protocols": ["openai-compatible", "anthropic"]
+  }
+}
