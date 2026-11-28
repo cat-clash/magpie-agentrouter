@@ -1,0 +1,41 @@
+{
+  "name": "magpie-agentrouter",
+  "version": "0.1.0",
+  "description": "magpie / OpenCode provider plugin for AgentRouter (agentrouter.org): OpenAI-compatible + Anthropic-compatible routing on one API key, dynamic model catalogue, quota reporting and daily check-in.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "src",
+    "README.md",
+    "LICENSE",
+    "registry-entry.json"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "opencode",
+    "opencode-plugin",
+    "opencode-auth",
+    "provider",
+    "agentrouter",
+    "openai-compatible",
+    "anthropic"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "magpie": {
+    "name": "AgentRouter",
+    "summary": {
+      "en": "AgentRouter (agentrouter.org) provider: GPT / Claude / GLM / DeepSeek on one key, quota and check-in included.",
+      "zh": "AgentRouter（agentrouter.org）供应商：一个 key 打通 GPT / Claude / GLM / DeepSeek，含额度与签到。"
+    },
+    "maxConcurrency": 4
+  },
+  "scripts": {
+    "test": "node tests/smoke.mjs"
+  }
+}
