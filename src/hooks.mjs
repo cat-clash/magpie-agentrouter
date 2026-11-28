@@ -18,7 +18,11 @@ const ICON =
     "utf8"
   ).toString("base64");
 
-/** config 钩子：注册供应商、默认模型与模型目录。 */
+/**
+ * config 钩子：注册供应商、默认模型与模型目录。
+ * 实测结论（magpie 0.1.x）：config 钩子必须**返回** {provider: {...}}，
+ * mutate cfg 的写法在插件宿主里不生效（provider 不会出现在 magpie providers）。
+ */
 export function configHook() {
   return {
     provider: {
