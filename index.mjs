@@ -18,7 +18,7 @@ import { catalogue, familyOf, baseFor } from "./src/models.mjs";
  * @param {object} input 宿主上下文（保留签名兼容）
  * @param {object} options 插件选项
  */
-export default async function agentRouterPlugin(input, options = {}) {
+export const AgentRouterPlugin = async (input, options = {}) => {
   return {
     // config 钩子：声明供应商与默认模型目录
     config: configHook(),
@@ -32,7 +32,10 @@ export default async function agentRouterPlugin(input, options = {}) {
       models: async (provider, ctx) => providerModels(provider, ctx)
     }
   };
-}
+};
+
+// magpie / OpenCode 以命名导出发现插件；default 保留以兼容其他加载方式。
+export default AgentRouterPlugin;
 
 export const _internal = {
   PROVIDER,
