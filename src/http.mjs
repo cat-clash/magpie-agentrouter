@@ -3,7 +3,7 @@
 
 import { BASE_ROOT, BASE_V1 } from "./constants.mjs";
 
-export const UA = "magpie-agentrouter/0.1.0 (+https://github.com/cat-clash/magpie-agentrouter)";
+export const UA = "magpie-agentrouter/0.1.1 (+https://github.com/cat-clash/magpie-agentrouter)";
 export const DEFAULT_TIMEOUT_MS = 20000;
 
 export function withTimeout(ms = DEFAULT_TIMEOUT_MS) {

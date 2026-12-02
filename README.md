@@ -94,7 +94,7 @@ claude-*  → { npm: "@ai-sdk/anthropic",         api: "https://agentrouter.org"
 
 ### 5. 签到
 
-`POST /api/user/check_in`。站点该功能开关不定，接口 404/403 时静默返回 `{ok:false}`，不阻塞使用。
+`POST /api/user/check_in`。在 Magpie「设置 → 每日签到」开启 AgentRouter 后，宿主每天自动调用；首次领取返回 `claimed`，当天重复调用返回 `done`，站点关闭活动返回 `inactive`。需要人机验证时返回 `captcha`，不会反复请求。
 
 ---
 

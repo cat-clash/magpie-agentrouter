@@ -137,23 +137,34 @@ export function authHooks(_input, _options = {}) {
         return { error: "AgentRouter 未返回额度信息", windows: [] };
       },
 
-      /** 签到：New API 站点开关不定，接口不存在/无权限时静默返回，不影响账号可用性。 */
+      /** 每日签到：返回 magpie 的 outcome 契约，供 Settings → Daily check-in 自动调用。 */
       async checkin(getAuth) {
         const auth = await getAuth();
         const key = auth?.key || auth?.apiKey || "";
-        if (!key) return { ok: false, message: "no key" };
+        if (!key) return { outcome: "failed", message: "未登录" };
         const t = withTimeout(15000);
         try {
           const res = await fetch(`${BASE_ROOT}/api/user/check_in`, {
             method: "POST",
-            headers: authHeaders(key, { "content-type": "application/json" }),
+            headers: authHeaders(key, { "content-type": "application/json", accept: "application/json" }),
             body: "{}",
             signal: t.signal
           });
           const body = await readJson(res);
-          return { ok: Boolean(body?.success), message: body?.message || `HTTP ${res.status}` };
+          const message = body?.message || body?.msg || body?._raw || `HTTP ${res.status}`;
+          if (res.ok && body?.success) {
+            const credit = Number(body?.data?.credit ?? body?.credit);
+            return { outcome: "claimed", ...(Number.isFinite(credit) && credit > 0 ? { credit } : {}), message };
+          }
+          if (/已经签到|已签到|already.?checked|already.?signed|重复签到/i.test(message)) {
+            return { outcome: "done", message };
+          }
+          if (/aliyun_waf|Access Verification|captcha|verification|验证/i.test(message)) return { outcome: "captcha", message: String(message).slice(0, 300) };
+          if (res.status === 404) return { outcome: "inactive", message: "上游未开放每日签到" };
+          if (res.status === 403) return { outcome: "inactive", message: "当前账号没有签到权限" };
+          return { outcome: "failed", message: String(message).slice(0, 300) };
         } catch (err) {
-          return { ok: false, message: String(err?.message || err) };
+          return { outcome: "failed", message: String(err?.message || err) };
         } finally {
           t.done();
         }

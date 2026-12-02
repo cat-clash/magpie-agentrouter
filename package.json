@@ -1,6 +1,6 @@
 {
   "name": "magpie-agentrouter",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "magpie / OpenCode provider plugin for AgentRouter (agentrouter.org): OpenAI-compatible + Anthropic-compatible routing on one API key, dynamic model catalogue, quota reporting and daily check-in.",
   "type": "module",
   "main": "./index.mjs",
@@ -36,6 +36,6 @@
     "maxConcurrency": 4
   },
   "scripts": {
-    "test": "node tests/smoke.mjs"
+    "test": "node --test tests/*.mjs"
   }
 }
